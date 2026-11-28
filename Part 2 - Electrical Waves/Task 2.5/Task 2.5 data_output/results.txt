@@ -1,0 +1,25 @@
+=== Task 2.5(a): measured speed (straight-line fit) ===
+slope      = 2.2770 ± 0.1376 µs/section
+intercept  = 2.61 ± 3.42 µs
+v_meas     = (4.392 ± 0.265) x 10^5 sections/s
+reduced chi^2 = 0.01  (dof = 8)
+RMS residual  = 0.32 µs
+
+Cross-check: speed over each 4-node interval
+  nodes  0- 4: v = 3.636 x 10^5 sections/s
+  nodes  4- 8: v = 4.000 x 10^5 sections/s
+  nodes  8-12: v = 4.211 x 10^5 sections/s
+  nodes 12-16: v = 4.762 x 10^5 sections/s
+  nodes 16-20: v = 4.211 x 10^5 sections/s
+  nodes 20-24: v = 4.444 x 10^5 sections/s
+  nodes 24-28: v = 4.444 x 10^5 sections/s
+  nodes 28-32: v = 4.396 x 10^5 sections/s
+  nodes 32-36: v = 4.494 x 10^5 sections/s
+  nodes 36-40: v = 4.396 x 10^5 sections/s
+  mean = (4.299 ± 0.098) x 10^5 sections/s (spread = 0.309)
+
+=== Task 2.5(b): theoretical phase velocity ===
+v_th = 1/sqrt(LC) = (4.495 ± 0.503) x 10^5 sections/s (±11.2 %)
+
+=== Compatibility ===
+|v_meas - v_th| / sqrt(dv_meas^2 + dv_th^2) = 0.18 sigma  ->  compatible

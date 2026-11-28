@@ -1,0 +1,38 @@
+Analysing Task 1.5 data_1.csv
+== Fit parameters for each thermistor ==
+Thermistor 0: [T_0=29.076 A=0.49189  phi=-9.3041]
+Thermistor 1: [T_0=29.07 A=0.29638  phi=-2.5318]
+Thermistor 2: [T_0=29.215 A=0.18365  phi=-2.0417]
+Thermistor 3: [T_0=29.191 A=0.118  phi=-1.6816]
+Thermistor 4: [T_0=29.256 A=0.067288  phi=-1.08]
+Thermistor 5: [T_0=29.15 A=0.042198  phi=-0.61916]
+Thermistor 6: [T_0=29.11 A=0.028234  phi=0.074284]
+Thermistor 7: [T_0=29.076 A=0.025805  phi=0.52014]
+
+=== Amplitude transmission factors ===
+gamma_0 = 1.0
+gamma_1 = 0.6025410923454152
+gamma_2 = 0.37334994185988013
+gamma_3 = 0.23989767799925385
+gamma_4 = 0.13679651291684541
+gamma_5 = 0.08578777682887903
+gamma_6 = 0.05740054566454457
+gamma_7 = 0.052462396626599635
+
+=== Phase lags (relative to thermistor 0) ===
+phase_lag_0 = 0 +/- 0 rad
+phase_lag_1 = 0.48905 +/- 0.0035 rad
+phase_lag_2 = 0.97917 +/- 0.0049 rad
+phase_lag_3 = 1.3393 +/- 0.0072 rad
+phase_lag_4 = 1.9409 +/- 0.012 rad
+phase_lag_5 = 2.4017 +/- 0.019 rad
+phase_lag_6 = 3.0952 +/- 0.029 rad
+phase_lag_7 = 3.541 +/- 0.032 rad
+chi^2 = 219 for 6 d.o.f. (reduced = 36.5)
+Estimate for D from attenuation = 3.3263e-05 +/- 1.2e-06  (statistical only: +/- 1.9e-07)
+chi^2 = 332 for 6 d.o.f. (reduced = 55.4)
+Estimate for D from phase lag = 3.4180e-05 +/- 1.5e-06  (statistical only: +/- 2.0e-07)
+
+== Thermistors 0 and 3 only ==
+gamma_3 = 0.2399,  phase lag = 1.3393 rad
+D from attenuation = 3.4686e-05,  D from phase lag = 3.9405e-05
