@@ -1,0 +1,88 @@
+Task 2.7 analysis - 2026-11-29 00:50:28
+Data folder:   c:\Users\lukis\Documents\GitHub\Waves-Year-2-Labs\Part 2 - Electrical Waves\Task 2.7\Task 2.7 data_input
+Output folder: c:\Users\lukis\Documents\GitHub\Waves-Year-2-Labs\Part 2 - Electrical Waves\Task 2.7\Task 2.7 data_output\run_2026-11-29_00-50-28
+
+Loaded 31 phase points (n = 1 - 31)
+Loaded 61 per-file points from task26_file_fits.csv
+
+(a) DISPERSION RELATION
+  Lumped-line fit  omega = (2/sqrt(LC)) sin(k/2):
+    sqrt(LC)        = 2.1141 ± 0.0008 µs
+    v0 = 1/sqrt(LC) = (4.730 ± 0.002) x 10^5 sections/s
+    omega_c         = (9.460 ± 0.004) x 10^5 rad/s  ->  f_c = 150.57 ± 0.06 kHz
+    reduced chi^2   = 9.35  (errors scaled by 3.06)
+  Continuum fit  omega = v0 k  (k < 0.5 rad/section, 6 points):
+    v0              = (4.704 ± 0.015) x 10^5 sections/s
+    at the highest measured k = 2.435 rad/section the continuum model predicts f = 182.3 kHz vs measured 141.3 kHz
+  Nominal components: sqrt(LC) = 2.225 µs, f_c = 143.1 ± 16.0 kHz
+
+(b) GROUP VELOCITY
+  Differentiating the lumped dispersion relation:
+    v_g = d omega/dk = (1/sqrt(LC)) cos(k/2) = v0 sqrt(1 - (f/f_c)^2)
+    -> v_g = v0 at k = 0 and v_g = 0 at the cut-off (k = pi)
+  Finite differences between neighbouring phase points, v_g = (omega_{n+1} - omega_n)/(k_{n+1} - k_n):
+     k_mid    f_mid (kHz)   v_g data (1e5 sec/s)   v_g model
+     0.118       8.82        4.72 ± 0.15             4.72
+     0.196      14.72        4.70 ± 0.17             4.71
+     0.275      20.51        4.58 ± 0.17             4.69
+     0.353      26.43        4.89 ± 0.19             4.66
+     0.432      32.39        4.65 ± 0.22             4.62
+     0.511      38.08        4.44 ± 0.23             4.58
+     0.589      43.82        4.75 ± 0.25             4.53
+     0.668      49.56        4.43 ± 0.32             4.47
+     0.746      55.04        4.34 ± 0.33             4.40
+     0.825      60.37        4.20 ± 0.30             4.33
+     0.903      65.62        4.22 ± 0.33             4.26
+     0.982      71.01        4.40 ± 0.33             4.17
+     1.060      76.44        4.30 ± 0.29             4.08
+     1.139      81.29        3.46 ± 0.31             3.98
+     1.217      86.13        4.28 ± 0.32             3.88
+     1.296      90.96        3.45 ± 0.29             3.77
+     1.374      95.47        3.76 ± 0.27             3.66
+     1.453      99.83        3.23 ± 0.22             3.54
+     1.532     104.20        3.76 ± 0.17             3.41
+     1.610     108.68        3.40 ± 0.17             3.28
+     1.689     112.63        2.92 ± 0.17             3.14
+     1.767     116.30        2.96 ± 0.17             3.00
+     1.846     119.85        2.72 ± 0.17             2.85
+     1.924     123.35        2.88 ± 0.17             2.70
+     2.003     126.47        2.12 ± 0.27             2.55
+     2.081     129.68        3.00 ± 0.27             2.39
+     2.160     133.13        2.52 ± 0.27             2.23
+     2.238     135.75        1.68 ± 0.35             2.06
+     2.317     137.92        1.80 ± 0.43             1.90
+     2.395     140.17        1.80 ± 0.46             1.72
+  reduced chi^2 of finite differences vs model = 0.99
+
+(c) PHASE AND GROUP VELOCITY
+  v_p = omega/k = v0 sin(k/2)/(k/2)  ->  v0 at low f, (2/pi) v0 at cut-off
+  v_g = d omega/dk                   ->  v0 at low f, 0 at cut-off
+  Lowest phase point (f = 5.875 kHz): v_p = (4.700 ± 0.072) x 10^5 sections/s
+  Highest phase point (f = 141.3 kHz): v_p = (3.646 ± 0.009) x 10^5 sections/s (model 3.645)
+  Low-frequency limit v0 (fit)      = (4.730 ± 0.002) x 10^5
+  Task 2.5 pulse speed              = (4.39 ± 0.10) x 10^5
+  difference = 7.7 %,  3.4 sigma -> NOT compatible at 2 sigma
+  Nominal 1/sqrt(LC)                = (4.49 ± 0.50) x 10^5  -> 0.47 sigma, compatible
+
+(d) AMPLITUDE RATIO AND CUT-OFF FREQUENCY
+  V_out/V_in : line through last 5 points (131.6-141.3 kHz) reaches zero at f = 144.9 ± 1.5 kHz
+  V_out/V_gen: line through last 5 points (131.6-141.3 kHz) reaches zero at f = 145.8 ± 1.5 kHz
+  Last frequency with a measurable output: 141.3 kHz (V_out/V_in = 0.030) -> a lower limit on the cut-off
+
+  Cut-off estimates:
+    amplitude (V_out/V_gen extrapolation) = 145.8 ± 1.5 kHz
+    dispersion fit, f_c = 1/(pi sqrt(LC)) = 150.57 ± 0.06 kHz
+    theory, Eq. (2.5) with nominal L, C   = 143.1 ± 16.0 kHz
+      (Z0 = sqrt(L/C)/sqrt(1 - omega^2 LC/4) becomes infinite/imaginary at omega_c = 2/sqrt(LC))
+    amplitude vs theory           :  0.17 sigma -> compatible
+    amplitude vs dispersion fit   :  3.12 sigma -> NOT compatible at 2 sigma
+    dispersion fit vs theory      :  0.47 sigma -> compatible
+
+Saved to c:\Users\lukis\Documents\GitHub\Waves-Year-2-Labs\Part 2 - Electrical Waves\Task 2.7\Task 2.7 data_output\run_2026-11-29_00-50-28:
+  task27_group_velocity.csv
+  task27_points.csv
+  task27_results.txt
+  task27a_dispersion.png
+  task27a_residuals.png
+  task27c_velocities.png
+  task27d_amplitude_ratio.png

@@ -48,9 +48,13 @@ from scipy.optimize import least_squares, curve_fit
 
 # ============================================================== settings
 # Folders: the script is assumed to sit in the same folder as these two.
-BASE = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE, "Task 2.6 data_input")      # the 26-*.CSV files
-OUTPUT_DIR = os.path.join(BASE, "Task 2.6 data_output")   # run folders go here
+BASE = os.path.dirname(os.path.abspath(__file__))   # the folder this script is in
+
+DATA_DIR = os.path.join(BASE, "Task 2.6", "Task 2.6 data_input")
+OUTPUT_DIR = os.path.join(BASE, "Task 2.6", "Task 2.6 data_output")
+
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+os.chdir(OUTPUT_DIR)
 
 N_SECTIONS = 40                 # probe 2 is at node 40
 N_OFFSET = 0                    # n = iteration + N_OFFSET (iteration 1 = n 1)
