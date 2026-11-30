@@ -12,3 +12,8 @@ For Part 2 copy paste this into terminal:
 ```
 cd "Part 2 - Electrical Waves"
 ```
+
+For Part 3 copy paste this into terminal:
+```
+cd "Part 3 - Extension"
+```
