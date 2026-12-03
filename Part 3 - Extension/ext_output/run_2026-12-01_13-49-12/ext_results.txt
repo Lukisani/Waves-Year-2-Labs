@@ -1,0 +1,72 @@
+Extension: block-by-block map of the transmission line - 2026-12-01 13:49:12
+Data folder:   c:\Users\lukis\Documents\GitHub\Waves-Year-2-Labs\Part 3 - Extension\sections_data
+Output folder: c:\Users\lukis\Documents\GitHub\Waves-Year-2-Labs\Part 3 - Extension\ext_output\run_2026-12-01_13-49-12
+
+skipped F30-01.CSV (in EXCLUDE list)
+skipped F30-01.CSV (in EXCLUDE list)
+
+Sweeps found (file-name label -> measured frequency):
+  F 115 files: f =  115.000 kHz, nodes [0, 0, 4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40]
+  F 130 files: f =  115.000 kHz, nodes [0, 0, 4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40]   !! file name says 130 kHz - generator was not changed
+  F  30 files: f =   30.000 kHz, nodes [0, 0, 4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40]
+  F   5 files: f =    5.852 kHz, nodes [0, 0, 4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40]   !! file name says 5 kHz - generator was not changed
+  F  62 files: f =   62.930 kHz, nodes [0, 0, 4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40]
+  F  90 files: f =   90.000 kHz, nodes [0, 0, 4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40]
+
+Generator EMF over all files: 1.987 V (range 1.982-1.997 V)
+
+Channel calibration: gain C2/C1 = 0.9967, timing skew tau = 2.23 ns
+  115@115.0kHz    : |C2/C1| = 0.9966, phase  +2.17 mrad (skew model +1.61)
+  130@115.0kHz    : |C2/C1| = 0.9972, phase  +2.40 mrad (skew model +1.61)
+  30@30.0kHz      : |C2/C1| = 0.9986, phase +16.17 mrad (skew model +0.42)  !! outlier - replaced by skew model
+  5@5.85kHz       : |C2/C1| = 0.9968, phase  -0.38 mrad (skew model +0.08)
+  62@62.93kHz     : |C2/C1| = 0.9965, phase  +0.47 mrad (skew model +0.88)
+  90@90.0kHz      : |C2/C1| = 0.9966, phase  +0.83 mrad (skew model +1.26)
+
+Repeat sweep(s): 50 repeated (f, node) pairs
+  phase drift between sweeps ~ 0.000 % of the accumulated phase (max difference 0.000 rad)
+  amplitude scatter ~ 0.50 %
+
+FITS (data: complex V_m/V_0 at every node and frequency + Z_in per sweep)
+  Uniform line: chi^2 =  141963.8, dof = 247, reduced =  574.75 | R_T =  138.6 ohm, loss R = 0.00 + 2.51 (f/100 kHz) ohm/inductor
+  Block model : chi^2 =   42140.0, dof = 229, reduced =  184.02 | R_T =  114.3 ohm, loss R = 0.00 + 1.89 (f/100 kHz) ohm/inductor
+
+RQ2  F-test, block vs uniform: F = 30.1 on (18, 229) dof, p = 2.46e-50  -> the block model is a significantly better description
+
+RQ1  BLOCK-BY-BLOCK VALUES (each block = 4 sections; errors scaled by sqrt(chi2_red) = 13.57)
+  block  nodes    L (µH)        C (nF)       sqrt(LC) (µs)       sqrt(L/C) (ohm)
+    1    0- 4   272.6 ± 30.4  16.25 ± 1.81  2.1047 ± 0.0065    129.5 ± 14.4
+    2    4- 8   256.4 ± 29.1  17.60 ± 2.00  2.1242 ± 0.0082    120.7 ± 13.7
+    3    8-12   266.0 ± 31.7  17.60 ± 2.11  2.1639 ± 0.0091    122.9 ± 14.7
+    4   12-16   238.9 ± 29.9  17.81 ± 2.24  2.0630 ± 0.0106    115.8 ± 14.5
+    5   16-20   259.5 ± 33.6  17.59 ± 2.29  2.1367 ± 0.0089    121.5 ± 15.8
+    6   20-24   271.0 ± 36.3  15.88 ± 2.13  2.0742 ± 0.0076    130.6 ± 17.5
+    7   24-28   241.3 ± 33.3  18.88 ± 2.62  2.1345 ± 0.0081    113.1 ± 15.7
+    8   28-32   237.3 ± 34.5  19.22 ± 2.83  2.1352 ± 0.0095    111.1 ± 16.2
+    9   32-36   252.4 ± 36.9  16.35 ± 2.38  2.0314 ± 0.0101    124.3 ± 18.1
+   10   36-40   256.2 ± 38.2  18.07 ± 2.68  2.1512 ± 0.0091    119.1 ± 17.7
+
+  Block-to-block spread (std of ln value):
+    sqrt(LC) : observed  2.04 %, expected from errors  0.42 %, intrinsic  1.99 ± 0.41 %  -> per component ~  4.0 % (x sqrt 4 for 4-section average)
+    sqrt(L/C): observed  5.32 %, expected from errors 13.19 %, intrinsic  0.00 ± 0.00 %  -> per component ~  0.0 % (x sqrt 4 for 4-section average)
+    L        : observed  5.05 %, expected from errors 13.18 %, intrinsic  0.00 ± 0.00 %  -> per component ~  0.0 % (x sqrt 4 for 4-section average)
+    C        : observed  6.28 %, expected from errors 13.22 %, intrinsic  0.00 ± 0.00 %  -> per component ~  0.0 % (x sqrt 4 for 4-section average)
+
+SIMULATION CHECK: refit 20 synthetic lines (block spread 5 %, same frequencies, nodes and noise)
+  sqrt(LC) per block: bias -0.000 %, rms recovery error 0.033 %
+  spread: true 3.51 %, recovered 3.50 % (bias -0.01 %)
+
+RQ2  PREDICTION TEST on the Task 2.6 Z_in data (not used in the fit):
+  ideal (uniform, lossless) : rms |ln(Z_meas/Z_model)| = 0.764, correlation of |ln(Z/150)| = +0.41
+  uniform fit               : rms |ln(Z_meas/Z_model)| = 0.471, correlation of |ln(Z/150)| = +0.69
+  block fit                 : rms |ln(Z_meas/Z_model)| = 0.530, correlation of |ln(Z/150)| = +0.58
+  (Block values resolve 4-section averages only, so only the part of the Z_in
+   pattern caused by block-scale variation can be reproduced.)
+
+Saved to c:\Users\lukis\Documents\GitHub\Waves-Year-2-Labs\Part 3 - Extension\ext_output\run_2026-12-01_13-49-12:
+  ext_block_values.csv
+  ext_block_values.png
+  ext_file_fits.csv
+  ext_node_map.png
+  ext_results.txt
+  ext_zin_prediction.png
