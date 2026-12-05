@@ -1,0 +1,144 @@
+# Part 3 – Extension: How identical are the "identical" sections of the line?
+
+**Research question:** can a single level of component disorder, measured directly
+along our line, account simultaneously for the scatter in its dispersion relation and
+the swings in its input impedance?
+
+All scripts are run from this folder (press Run in VS Code). Each analysis script
+builds its paths from its own location, and writes into a **new timestamped run
+folder** (`run_<date>_<time>/`) so earlier results are never overwritten. Everything
+a script prints is also saved as a `*_results.txt` file in that run folder.
+
+---
+
+## Folder structure
+
+```
+Part 3 - Extension/
+├── README.md                     this file
+│
+├── ── scripts ────────────────────────────────────────────────────────────
+├── v_testing.py                  circuit-model check (|V1| vs 3|V3| - 2 V_EMF)
+├── reflection_testing.py         simulation: what causes the Z_in swings? (Monte Carlo)
+├── ext_sections_analysis.py      session 2: block-by-block map of the line (node map)
+├── ext2_loss_analysis.py         session 3: measuring the loss R(f) (energy balance)
+│
+├── ── input data copied from Part 2 ─────────────────────────────────────
+├── task26_file_fits.csv          Task 2.6 per-file sine fits (from Part 2 run 2026-11-28_23-37-36)
+├── task26_phase_points.csv       Task 2.6 phase points, incl. Z_in (same run)
+│
+├── ── raw oscilloscope data (CSV: time, C1, C2, C3) ──────────────────────
+├── sections_data/                session 2 node map          F<freq>-<node>.CSV
+├── sections_data_lower/          session 3 low-f node map    L<freq>-<node>.CSV
+├── match_trans/                  session 3 matched control   M-N<n>.CSV
+├── T75 data/                     session 3 R_T = 70.6 ohm    T75-N<n>.CSV
+├── T300 data/                    session 3 R_T = 299.8 ohm   T300-N<n>.CSV
+├── repeats/                      session 3 re-clip repeats   R<repeat>-N<n>.CSV
+│
+├── ── outputs ────────────────────────────────────────────────────────────
+├── reflections.png               output of reflection_testing.py
+├── ext_output/run_*/             outputs of ext_sections_analysis.py
+└── ext2_output/run_*/            outputs of ext2_loss_analysis.py
+```
+
+**Channels in every CSV:** C1 = node 0 (V_in), C2 = probe 2 (node given in the file
+name, or node 40), C3 = input BNC (generator side of the 100 ohm resistor).
+**`<n>`** is the Task 2.6 phase-point number; the frequencies are listed in the
+table at the bottom.
+
+---
+
+## Scripts
+
+### `v_testing.py` – circuit-model consistency check
+- **Reads:** `task26_file_fits.csv`
+- **Does:** plots V_out/V_EMF against frequency, and |V1| against |V3| with the line
+  |V1| = 3|V3| - 2 V_EMF (same current through the 50 ohm and 100 ohm resistors).
+- **Note:** a consistency check only – V_EMF was computed from the same two channels.
+  The real evidence for the circuit model is that V_EMF is constant (1.98–1.99 V).
+
+### `reflection_testing.py` – what causes the Z_in swings? (simulation)
+- **Reads:** `task26_phase_points.csv`
+- **Does:** transfer-matrix model of the board (Fig. 2.3). Compares the measured Z_in at
+  the phase points with: an ideal line, a line with losses, and Monte Carlo lines with
+  random components (full / half tolerance).
+- **Writes:** `reflections.png`
+- **Note:** uses the older assumptions Z0 = R_T = 150 ohm and a guessed loss. To be
+  updated with the measured R_T and the loss from `ext2_loss_analysis.py`.
+
+### `ext_sections_analysis.py` – block-by-block map of the line (session 2)
+- **Reads:** `sections_data/`, `task26_phase_points.csv`
+- **Does:**
+  1. Sine fit (C1, C2, C3) of every file; frequency measured from the data.
+  2. Channel calibration from the node-0 files (gain, timing skew; outliers replaced).
+  3. Uncertainty model from the repeat sweep at 115 kHz (drift ~0.14 % of the phase).
+  4. Fits a uniform line and a 10-block line (own L, C per 4 sections) to V_m/V_0 at
+     all nodes and frequencies; F-test between them.
+  5. Simulation check: refits synthetic lines with known blocks (bias, scatter).
+  6. Predicts the Task 2.6 Z_in with each model (independent test).
+- **Writes:** `ext_output/run_*/` – `ext_results.txt`, `ext_block_values.csv/.png`,
+  `ext_node_map.png`, `ext_zin_prediction.png`, `ext_file_fits.csv`
+- **Settings:** `EXCLUDE` (bad files), `FIT_MAX_KHZ` (set to 35 for the low-frequency
+  robustness check – only 5.9 and 30 kHz are properly sampled by the 4-node hoops).
+
+### `ext2_loss_analysis.py` – measuring the loss R(f) (session 3)
+- **Reads:** `match_trans/`, `T75 data/`, `T300 data/`
+- **Does:**
+  1. Sine fit of every file; power in P_in = ½ Re(V0 I0*), power out P_out = ½|V40|²/R_T,
+     efficiency η = P_out/P_in. Lossless L and C cannot dissipate power, so η
+     measures the loss largely independently of the component disorder.
+  2. Fits η (60 points) with a uniform lossy line for every candidate mechanism:
+     copper (DC), skin effect (√f), core hysteresis (f), eddy current / proximity (f²),
+     capacitor dielectric loss (tan δ), combinations, Steinmetz power law (f^p).
+  3. Compares them with rms residual and BIC; repeats for Z0 = 125, 135, 145 ohm.
+- **Writes:** `ext2_output/run_*/` – `ext2_results.txt`, `ext2_efficiency.csv`,
+  `ext2_loss_models.png` (all fits against the data), `ext2_loss_resistance.png`
+- **Measured constants used:** R_DC = (20.0 − 0.03)/40 = 0.499 ohm per inductor,
+  R_IN = 99.6 ohm, R_T = 142.8 / 70.6 / 299.8 ohm (minus 0.03 ohm lead resistance).
+
+### Planned next (`ext3_...`)
+1. Refit the block disorder with the measured loss fixed (all properly sampled
+   node-map sweeps: 5.9, 10, 20, 30, 30, 40 kHz).
+2. Termination test: Z_in for matched / 70.6 / 299.8 ohm against the lossy model.
+3. S (rms log deviation of Z_in) relative to the lossy uniform model, with a
+   bootstrap error bar plus the R_T uncertainty.
+4. Monte Carlo prediction curves with the real loss and R_T: does one disorder level
+   explain both the dispersion scatter and S?
+
+---
+
+## Known data issues (handled or to be handled in the scripts)
+
+| Data | Issue | Handling |
+|---|---|---|
+| `sections_data/F130-*` | Actually at **115.000 kHz** (generator not changed) | Used as a repeat sweep at 115 kHz |
+| `sections_data/F5-*`, `F62-*` | Really 5.852 kHz and 62.930 kHz | Frequencies measured from the data |
+| `sections_data/F30-01` | Cut-off duplicate of `F30-24`, no C3 | Excluded |
+| `sections_data/F30-0` | Calibration phase +16 mrad (expected ~0.4) | Replaced by the timing-skew model |
+| `sections_data_lower/L30-12` | Probe 2 not connected (3.6 mV) | Exclude |
+| `sections_data_lower/L10-16` | Circuit disturbed (Z_in 104 ohm at 79°) | Exclude |
+| `sections_data_lower/L20-*` | Z_in steps 137.0 → 143.3 ohm between nodes 16 and 20 | Separate R_T for nodes 20–40 |
+| `repeats/` | Termination unknown (not the matched setting) | Used only for measurement noise |
+| above 40 kHz node maps | Standing-wave ripple shorter than the 4-node hoop spacing | Undersampled; low-f fit as check |
+
+## Measured constants (session 3, multimeter)
+
+| Quantity | Value |
+|---|---|
+| Lead resistance | 0.03 ohm |
+| Line DC resistance, node 0 → node 40 | 20.0 ohm |
+| Input resistor | 99.6 ohm |
+| R_T matched / "75" / "300" | 142.8 / 70.6 / 299.8 ohm |
+| Generator EMF (from C1, C3) | 1.98–1.99 V (Load = High-Z, 4 Vpp) |
+
+## Phase-point frequencies used in session 3 (`N<n>` in file names)
+
+| n | f (kHz) | n | f (kHz) | n | f (kHz) | n | f (kHz) |
+|---|---|---|---|---|---|---|---|
+| 1 | 5.875 | 16 | 88.805 | 20 | 106.550 | 25 | 125.150 |
+| 5 | 29.485 | 17 | 93.120 | 21 | 110.800 | 26 | 127.800 |
+| 10 | 57.745 | 18 | 97.815 | 22 | 114.450 | 27 | 131.550 |
+| 15 | 83.460 | 19 | 101.850 | 23 | 118.150 | 28 | 134.700 |
+| | | | | 24 | 121.550 | 29 | 136.800 |
+| | | | | | | 30 | 139.046 |
+| | | | | | | 31 | 141.300 |
