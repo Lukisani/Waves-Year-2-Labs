@@ -1,0 +1,52 @@
+Extension final analysis: disorder estimates - 2026-12-06 13:24:10
+Fixed: sqrt(LC) = 2.1141 us, Z0 = 126.1 ohm, loss R = 0.499 + 0.928 sqrt(f/100k) + 1.82 (f/100k)^2 ohm
+
+1. NODE MAP (block model, measured loss fixed)
+  108 files fitted (all frequencies, used for the channel calibration)
+  calibration s2 (from 6 node-0 files): gain 0.9967, skew 2.23 ns
+  calibration s3 (from 4 node-0 files): gain 0.9958, skew 4.40 ns
+  using 64 files below 45 kHz: s2_30_30.0 (30.00 kHz), s2_5_5.9 (5.85 kHz), s3_10_10.0 (10.00 kHz), s3_20_20.0 (20.00 kHz), s3_30_30.0 (30.00 kHz), s3_40_40.0 (40.00 kHz)
+  R_T: session 3 fixed at 142.77 ohm; fitted: ['as2', 'bs3']
+  uniform: chi2_red = 43.22   block: chi2_red = 11.47   F-test p = 2.8e-26
+  fitted R_T: as2 = 134.4 ohm, bs3 = 137.0 ohm
+  block sqrt(LC) deviations (%): -2.4 +2.3 +0.2 +0.2 -6.2 +8.4 -3.5 +1.2 -7.2 +7.0
+  observed block spread 5.10 %, of which fit noise ~1.41 %
+  simulation: 25 synthetic node maps per t, fitted the same way ...
+    t = 0.25: block spread median 2.17 % (16-84 %: 1.37-2.67 %)
+    t = 0.50: block spread median 3.61 % (16-84 %: 2.33-5.66 %)
+    t = 0.75: block spread median 6.47 % (16-84 %: 4.04-8.20 %)
+    t = 1.00: block spread median 7.71 % (16-84 %: 4.91-10.31 %)
+    t = 1.25: block spread median 9.50 % (16-84 %: 6.30-11.80 %)
+  -> t = 0.63 (16-84 %: 0.45-1.03), sqrt(LC) spread per component 4.1 %
+
+2. DISPERSION SCATTER (Task 2.6 phase points)
+  measured rms scatter about f_c sin(n pi/80): 222 Hz (visual-bound noise alone ~45 Hz)
+    t = 0.00: scatter median 48 Hz (16-84 %: 39-57)
+    t = 0.25: scatter median 96 Hz (16-84 %: 83-113)
+    t = 0.50: scatter median 177 Hz (16-84 %: 144-209)
+    t = 0.75: scatter median 269 Hz (16-84 %: 219-326)
+    t = 1.00: scatter median 391 Hz (16-84 %: 302-471)
+    t = 1.25: scatter median 515 Hz (16-84 %: 395-669)
+  -> t = 0.62 (16-84 %: 0.53-0.76)
+
+3. TERMINATION TEST: leftover swings ln|Z_meas / Z_uniform|
+  n = 1-19 (far end visible):
+    R_T 142.8 vs  70.6: correlation +0.99, rms difference 0.024, rms swing 0.163
+    R_T 142.8 vs 299.8: correlation +0.98, rms difference 0.040, rms swing 0.163
+    R_T  70.6 vs 299.8: correlation +0.95, rms difference 0.062, rms swing 0.159
+  n = 20-31 (near cut-off):
+    R_T 142.8 vs  70.6: correlation +1.00, rms difference 0.010, rms swing 0.441
+    R_T 142.8 vs 299.8: correlation +1.00, rms difference 0.016, rms swing 0.441
+    R_T  70.6 vs 299.8: correlation +1.00, rms difference 0.020, rms swing 0.438
+
+4. ALL DISORDER ESTIMATES (t = fraction of rated tolerance)
+  Z_in swings, Task 2.6       : t = 0.61 ± 0.11  -> sqrt(LC) spread per component 3.9 ± 0.7 %
+  Z_in swings, session 3      : t = 0.57 ± 0.13  -> sqrt(LC) spread per component 3.7 ± 0.8 %
+  Node map (block spread)     : t = 0.63 ± 0.29  -> sqrt(LC) spread per component 4.1 ± 1.9 %
+  Dispersion scatter          : t = 0.62 ± 0.12  -> sqrt(LC) spread per component 4.0 ± 0.7 %
+  weighted mean t = 0.60 ± 0.07  (3.9 ± 0.4 % per component)
+  consistency: chi^2 = 0.1 for 3 dof, p = 0.99 -> consistent with ONE disorder level
+  Note: Z_in estimates A and B share the same model ingredients (loss, Z0), so they are
+  not fully independent of each other; the node map and dispersion estimates are.
+
+Saved to c:\Users\lukis\Documents\GitHub\Waves-Year-2-Labs\Part 3 - Extension\ext3_output\run_2026-12-06_13-24-10

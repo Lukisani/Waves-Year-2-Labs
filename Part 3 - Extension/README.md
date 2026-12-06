@@ -22,6 +22,7 @@ Part 3 - Extension/
 ├── reflection_testing.py         Z_in swings vs Monte Carlo disorder (run after ext2)
 ├── ext_sections_analysis.py      session 2: block-by-block map of the line (node map)
 ├── ext2_loss_analysis.py         session 3: measuring the loss R(f) (energy balance)
+├── ext3_disorder_analysis.py     final: all disorder estimates + termination test
 │
 ├── ── input data copied from Part 2 ─────────────────────────────────────
 ├── task26_file_fits.csv          Task 2.6 per-file sine fits (from Part 2 run 2026-11-28_23-37-36)
@@ -39,7 +40,8 @@ Part 3 - Extension/
 ├── reflections.png               old output of reflection_testing.py (before update)
 ├── ext_output/run_*/             outputs of ext_sections_analysis.py
 ├── ext2_output/run_*/            outputs of ext2_loss_analysis.py
-└── reflection_output/run_*/      outputs of reflection_testing.py
+├── reflection_output/run_*/      outputs of reflection_testing.py
+└── ext3_output/run_*/            outputs of ext3_disorder_analysis.py
 ```
 
 **Channels in every CSV:** C1 = node 0 (V_in), C2 = probe 2 (node given in the file
@@ -117,17 +119,32 @@ table at the bottom.
   plus a smaller low-frequency term (best: skin + eddy). Skin effect, hysteresis or
   dielectric loss alone are ruled out.
 
-**Run order:** `ext2_loss_analysis.py` → `reflection_testing.py`
+**Run order:** `ext2_loss_analysis.py` → `reflection_testing.py` → `ext3_disorder_analysis.py`
 (`ext_sections_analysis.py` and `v_testing.py` are independent).
 
-### Planned next (`ext3_...`)
-1. Refit the block disorder with the measured loss and Z0 fixed, using all properly
-   sampled node-map sweeps (5.9, 10, 20, 30, 30, 40 kHz) → independent disorder estimate.
-2. Termination test with the full model: are the leftover swings (Z_meas / Z_uniform)
-   the same for matched / 70.6 / 299.8 ohm at high frequency?
-3. Dispersion scatter: Monte Carlo of the phase-point frequency scatter with the
-   measured loss, compared with the Task 2.6 scatter (226 Hz rms).
-4. Final comparison of the disorder estimates (Z_in swings, dispersion scatter, node map).
+### `ext3_disorder_analysis.py` – final analysis: one disorder level for everything?
+- **Reads:** `sections_data/`, `low-frequency_node_map_data/`, `task26_phase_points.csv`,
+  `matched_termination_control_data/`, `Termination=75_data/`, `Termination=300_data/`
+- **Uses from earlier scripts (settings at the top – update if those change):**
+  loss `LOSS_A`, `LOSS_B` (ext2), `Z0` = 126.1 ohm and `RT_26` = 176.4 ohm
+  (reflection_testing), and the Z_in disorder estimates `ZIN_T` (reflection_testing).
+- **Does:**
+  1. **Node map:** 10-block model fitted to the properly sampled sweeps (< 45 kHz: 5.9, 10,
+     20, 30, 30, 40 kHz) with the measured loss fixed; channel calibration from all
+     node-0 files. The block-to-block spread of sqrt(LC) is converted into a disorder
+     level t by fitting synthetic node maps from random-component lines the same way
+     (this replaces the old "× 2 per component" assumption).
+  2. **Dispersion scatter:** rms scatter of the Task 2.6 phase points about f_c sin(nπ/80)
+     compared with random-component lines (same loss, R_T, Z0, visual-bound noise).
+  3. **Termination test:** leftover swings ln|Z_meas / Z_uniform lossy| for the three
+     terminations – correlation and rms difference, low n and near cut-off.
+  4. **Comparison** of all disorder estimates: weighted mean and χ² consistency test.
+- **Writes:** `ext3_output/run_*/` – `ext3_results.txt`, `ext3_disorder_estimates.png`,
+  `ext3_termination_test.png`
+- **Run time:** ~20 min (the synthetic node-map fits). For a quick test run set the
+  environment variable `N_SYN_BLOCK=2` (node-map estimate then unreliable).
+- **Disorder level t:** components spread uniformly within t × the rated tolerance
+  (L ±20t %, C ±10t %); spread of sqrt(LC) per component = 6.45 t %.
 
 ---
 
@@ -141,7 +158,7 @@ table at the bottom.
 | `sections_data/F30-0` | Calibration phase +16 mrad (expected ~0.4) | Replaced by the timing-skew model |
 | `low-frequency_node_map_data/L30-12` | Probe 2 not connected (3.6 mV) | Exclude |
 | `low-frequency_node_map_data/L10-16` | Circuit disturbed (Z_in 104 ohm at 79°) | Exclude |
-| `low-frequency_node_map_data/L20-*` | Z_in steps 137.0 → 143.3 ohm between nodes 16 and 20 | Separate R_T for nodes 20–40 |
+| `low-frequency_node_map_data/L20-*` | Z_in steps 137.0 → 143.3 ohm between nodes 16 and 20 | Separate R_T fitted for nodes 20–40 (ext3) |
 | `repeats_re-clip/` | Termination unknown (not the matched setting; not consistent with an open end either) | Used only for measurement noise |
 | above 40 kHz node maps | Standing-wave ripple shorter than the 4-node hoop spacing | Undersampled; low-f fit as check |
 
