@@ -484,6 +484,30 @@ if t26 is not None:
     fig.savefig(out("ext_zin_prediction.png"), dpi=160)
     plt.close(fig)
 
+# plot with just the input impedance swings and ideal-line expectation:
+RT_26, dRT_26 = 176.4, 16.8   # Task 2.6 termination, fitted in reflection_testing.py
+if t26 is not None:
+    fig, ax = plt.subplots(figsize=(7.5, 4.6))
+    ax.plot(t26.f_n / 1e3, np.abs(Zm), "ko-", ms=5, lw=1, label="Measured (Task 2.6)", zorder=5)
+
+    # for (k, zp), c, mk in zip(preds.items(), ("0.6", "#2c6fbb", "#c0392b"), ("--", "-.", "-")):
+        # ax.plot(t26.f_n / 1e3, np.abs(zp), mk, color=c, lw=1.4, label=f"Prediction: {k}")
+    
+    #ideal line (identical lossless sections): Z_in = R_T at every phase point
+    ax.axhspan(RT_26 - dRT_26, RT_26 + dRT_26, color="#c0392b", alpha=0.15, lw=0)
+    ax.axhline(RT_26, color="#c0392b", ls="--", lw=1.6,
+               label=rf"Ideal line: $Z_\mathrm{{in}} = R_T = {RT_26:.0f} \pm {dRT_26:.0f}\ \Omega$")
+    ax.set_yscale("log")
+    ax.set_xlabel("Phase-point frequency (kHz)")
+    ax.set_ylabel(r"$|Z_\mathrm{in}|$ ($\Omega$)")
+    ax.set_title(r"Input Impedance against Frequency at phase points")
+    ax.grid(alpha=0.3, which="both")
+    ax.legend(fontsize=8.5)
+    fig.tight_layout()
+    fig.savefig(out("impedance swings.png"), dpi=160)
+    plt.close(fig)
+
+
 # tables
 pd.DataFrame(dict(block=b, nodes=[f"{4*i}-{4*i+4}" for i in range(N_BLOCK)],
                   L_uH=Lb * 1e6, dL_uH=Lb * dlnL * 1e6, C_nF=Cb * 1e9, dC_nF=Cb * dlnC * 1e9,
