@@ -484,16 +484,23 @@ if t26 is not None:
     fig.savefig(out("ext_zin_prediction.png"), dpi=160)
     plt.close(fig)
 
-# plot with just the input impedance swings and ideal-line expectation:
+# ---- uncertainties on Z_in: half the spread between the two bound files (+ channel-mismatch floor)
+R_IN, G_MISMATCH = 99.6, 0.003          # G_MISMATCH: assumed C1-C3 gain mismatch (not measured)
+ff = pd.read_csv(os.path.join(BASE, "task26_file_fits.csv")).dropna(subset=["Zin_ohm"])
+spread = (ff.groupby("n").Zin_ohm
+            .agg(lambda z: 0.5 * (z.max() - z.min()) if len(z) == 2 else np.nan))
+dZ_bounds = t26.n.map(spread).to_numpy()          # NaN where only one bound has C3
+absZ = np.abs(Zm)
+dZ_chan = G_MISMATCH * (1 + absZ / R_IN) * absZ   # mismatch amplified by (1 + Z/R_IN)
+dZ = np.sqrt(np.nan_to_num(dZ_bounds) ** 2 + dZ_chan ** 2)
+
+# plot with the input impedance swings, error bars and the ideal-line expectation
 RT_26, dRT_26 = 176.4, 16.8   # Task 2.6 termination, fitted in reflection_testing.py
+
 if t26 is not None:
     fig, ax = plt.subplots(figsize=(7.5, 4.6))
-    ax.plot(t26.f_n / 1e3, np.abs(Zm), "ko-", ms=5, lw=1, label="Measured (Task 2.6)", zorder=5)
-
-    # for (k, zp), c, mk in zip(preds.items(), ("0.6", "#2c6fbb", "#c0392b"), ("--", "-.", "-")):
-        # ax.plot(t26.f_n / 1e3, np.abs(zp), mk, color=c, lw=1.4, label=f"Prediction: {k}")
-    
-    #ideal line (identical lossless sections): Z_in = R_T at every phase point
+    ax.errorbar(t26.f_n / 1e3, absZ, xerr=t26.df_n / 1e3, yerr=dZ, fmt="ko-", ms=4, lw=1,
+                elinewidth=1, capsize=2.5, label="Measured (Task 2.6)", zorder=5)
     ax.axhspan(RT_26 - dRT_26, RT_26 + dRT_26, color="#c0392b", alpha=0.15, lw=0)
     ax.axhline(RT_26, color="#c0392b", ls="--", lw=1.6,
                label=rf"Ideal line: $Z_\mathrm{{in}} = R_T = {RT_26:.0f} \pm {dRT_26:.0f}\ \Omega$")
