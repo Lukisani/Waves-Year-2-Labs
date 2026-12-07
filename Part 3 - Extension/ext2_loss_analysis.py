@@ -224,14 +224,17 @@ print("effect; the data identify the frequency scaling, not a unique physical me
 # measurement of R at that frequency; no assumption about the frequency dependence).
 from scipy.optimize import brentq
 rows = []
-for _, r_ in d.iterrows():
-    g = lambda R: np.log(r_.eta / eta_model(np.array([r_.f]), z_mid, lambda q: R + 0 * q, r_.RT)[0])
+for _, r_ in d.iterrows():  # iterates through one capture at a time, r_ holds measured efficiency eta, frequency f and termination RT
+    g = lambda R: np.log(r_.eta / eta_model(np.array([r_.f]), z_mid, lambda q: R + 0 * q, r_.RT)[0]) # the function whose root we want ( g(R) = ln[eff_measured / eff_model(R)])
+    # eta_model(...) builds a uniform line with Z_0 = 135ohms and this capture's R_T, with every inductor having loss R, and returns its efficieny at this frequency (transfer matrices, walked back from the load)
+    # lambda q: R + 0 * q is the loss model, a constant R with no frquency dependence (+0*q only makes it return array of right shape)
+    # So we are trying to find R whereby g(R) = 0
     try:
-        rows.append(dict(set=r_.set, n=r_.n, f=r_.f, R=brentq(g, 0.0, 60.0)))
-    except ValueError:
+        rows.append(dict(set=r_.set, n=r_.n, f=r_.f, R=brentq(g, 0.0, 60.0))) # store the R per capture
+    except ValueError: #  if g(0) and g(60) have the same sign, the capture is skipped rather than crashing the script
         pass
 meas_R = pd.DataFrame(rows)
-meas_Rm = meas_R.groupby("n").agg(f=("f", "mean"), R=("R", "mean"),
+meas_Rm = meas_R.groupby("n").agg(f=("f", "mean"), R=("R", "mean"), # group the measured Rs by frequency and average over the three terminations
                                   dR=("R", lambda v: np.std(v, ddof=1) / np.sqrt(len(v)))).reset_index()
 meas_Rm.to_csv(out("ext2_measured_R.csv"), index=False)
 print(f"\nMEASURED LOSS RESISTANCE per inductor (inverted from eta at Z0 = {z_mid:.0f} ohm; "
