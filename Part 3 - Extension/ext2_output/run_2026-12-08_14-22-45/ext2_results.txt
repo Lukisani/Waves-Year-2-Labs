@@ -1,0 +1,103 @@
+Extension session 3: loss measurement - 2026-12-08 14:22:45
+R_DC = (20.0 - 0.03) / 40 = 0.4992 ohm per inductor; R_IN = 99.6 ohm; R_T = 142.77, 70.57, 299.77
+
+Generator EMF: 1.985 V (range 1.982-1.995)
+
+Measured efficiency eta = P_out / P_in:
+set  matched  ~300 ohm  ~75 ohm
+n                              
+1      0.838     0.798    0.789
+5      0.703     0.647    0.640
+10     0.547     0.480    0.495
+15     0.396     0.347    0.323
+16     0.378     0.325    0.317
+17     0.345     0.312    0.269
+18     0.317     0.275    0.255
+19     0.246     0.250    0.168
+20     0.207     0.154    0.192
+21     0.192     0.202    0.129
+22     0.198     0.189    0.145
+23     0.160     0.170    0.106
+24     0.137     0.142    0.092
+25     0.088     0.085    0.063
+26     0.054     0.059    0.034
+27     0.049     0.046    0.035
+28     0.034     0.025    0.032
+29     0.023     0.020    0.018
+30     0.015     0.011    0.015
+31     0.005     0.003    0.006
+
+LOSS-MODEL COMPARISON (60 points: 20 frequencies x 3 terminations)
+residual = ln(eta_meas / eta_model); rms 0.22 means the model is typically 22 % off;
+k = number of fitted parameters (more parameters always lower the rms a little)
+
+  Z0 = 125 ohm
+    model                             k    rms   fitted parameters
+    Skin + eddy                       2  0.213   0.431 ± 0.24, 2.09 ± 0.16
+    Hysteresis + eddy + dielectric    3  0.214   2.37e-10 ± 1.1e+02, 1.94 ± 0.32, 0.00348 ± 0.64
+    Hysteresis + eddy                 2  0.215   0.579 ± 0.35, 1.94 ± 0.27
+    Copper + eddy current             1  0.219   2.38 ± 0.032
+    Copper + dielectric               1  0.293   0.0185 ± 0.00034
+    Copper + hysteresis               1  0.293   3.07 ± 0.056
+    Copper + skin effect              1  0.416   3.41 ± 0.089
+    Copper only (DC)                  0  2.175   -
+
+  Z0 = 135 ohm
+    model                             k    rms   fitted parameters
+    Skin + eddy                       2  0.218   0.534 ± 0.26, 2.22 ± 0.18
+    Hysteresis + eddy + dielectric    3  0.220   7.88e-11 ± 1.2e+02, 2.03 ± 0.34, 0.00401 ± 0.65
+    Hysteresis + eddy                 2  0.220   0.72 ± 0.39, 2.02 ± 0.3
+    Copper + eddy current             1  0.226   2.58 ± 0.036
+    Copper + dielectric               1  0.292   0.0185 ± 0.00034
+    Copper + hysteresis               1  0.293   3.32 ± 0.06
+    Copper + skin effect              1  0.413   3.69 ± 0.096
+    Copper only (DC)                  0  2.189   -
+
+  Z0 = 145 ohm
+    model                             k    rms   fitted parameters
+    Skin + eddy                       2  0.224   0.626 ± 0.29, 2.35 ± 0.2
+    Hysteresis + eddy + dielectric    3  0.226   6.06e-11 ± 1.3e+02, 2.12 ± 0.37, 0.00438 ± 0.65
+    Hysteresis + eddy                 2  0.226   0.844 ± 0.43, 2.12 ± 0.33
+    Copper + eddy current             1  0.233   2.77 ± 0.04
+    Copper + dielectric               1  0.294   0.0185 ± 0.00034
+    Copper + hysteresis               1  0.294   3.57 ± 0.065
+    Copper + skin effect              1  0.412   3.96 ± 0.1
+    Copper only (DC)                  0  2.201   -
+
+MEASURED LOSS RESISTANCE per inductor (inverted from eta at Z0 = 135 ohm; mean ± standard error over the 3 terminations):
+     5.88 kHz: R =  0.62 ± 0.03 ohm
+    29.48 kHz: R =  1.21 ± 0.03 ohm
+    57.75 kHz: R =  1.93 ± 0.04 ohm
+    83.46 kHz: R =  2.70 ± 0.05 ohm
+    88.81 kHz: R =  2.73 ± 0.07 ohm
+    93.12 kHz: R =  2.91 ± 0.06 ohm
+    97.81 kHz: R =  3.03 ± 0.07 ohm
+   101.85 kHz: R =  3.56 ± 0.18 ohm
+   106.55 kHz: R =  3.82 ± 0.28 ohm
+   110.80 kHz: R =  3.79 ± 0.16 ohm
+   114.45 kHz: R =  3.57 ± 0.05 ohm
+   118.15 kHz: R =  3.83 ± 0.13 ohm
+   121.55 kHz: R =  3.94 ± 0.09 ohm
+   125.15 kHz: R =  4.51 ± 0.05 ohm
+   127.80 kHz: R =  5.16 ± 0.11 ohm
+   131.55 kHz: R =  4.87 ± 0.10 ohm
+   134.70 kHz: R =  4.98 ± 0.32 ohm
+   136.80 kHz: R =  5.20 ± 0.18 ohm
+   139.05 kHz: R =  5.25 ± 0.36 ohm
+   141.30 kHz: R =  5.91 ± 0.43 ohm
+
+FITS TO THE MEASURED R(f) POINTS (rms in ohm per inductor; k = number of parameters)
+  Skin + eddy                      k=2  rms 0.258 ohm   params 0.928 ± 0.043, 1.82 ± 0.04
+  Copper + eddy current            k=1  rms 0.295 ohm   params 2.62 ± 0.016
+  Hysteresis + eddy + dielectric   k=3  rms 0.296 ohm   params 0.606 ± 1.2e+06, 1.1 ± 0.078, 0.00613 ± 6.8e+03
+  Hysteresis + eddy                k=2  rms 0.296 ohm   params 1.7 ± 0.08, 1.1 ± 0.073
+  Copper + dielectric              k=1  rms 0.508 ohm   params 0.016 ± 0.0001
+  Copper + hysteresis              k=1  rms 0.508 ohm   params 2.87 ± 0.018
+  Copper + skin effect             k=1  rms 0.957 ohm   params 2.7 ± 0.017
+  Copper only (DC)                 k=0  rms 3.375 ohm   params -
+
+Saved to c:\Users\lukis\Documents\GitHub\Waves-Year-2-Labs\Part 3 - Extension\ext2_output\run_2026-12-08_14-22-45:
+  ext2_efficiency.csv
+  ext2_loss_resistance.png
+  ext2_measured_R.csv
+  ext2_results.txt

@@ -70,11 +70,11 @@ MODELS = {
     "Copper + dielectric":        (1, lambda f, a: R_DC + 0 * f,                         lambda a: a[0], "R_DC, G = w C tan(d)"),
     "Hysteresis + eddy":          (2, lambda f, a: R_DC + a[0] * (f / F0) + a[1] * (f / F0) ** 2, lambda a: 0.0, "R_DC + a f + b f^2"),
     "Skin + eddy":                (2, lambda f, a: R_DC + a[0] * np.sqrt(f / F0) + a[1] * (f / F0) ** 2, lambda a: 0.0, "R_DC + a sqrt(f) + b f^2"),
-    "Steinmetz power law":        (2, lambda f, a: R_DC + a[0] * (f / F0) ** a[1],       lambda a: 0.0, "R_DC + A f^p"),
     "Hysteresis + eddy + dielectric": (3, lambda f, a: R_DC + a[0] * (f / F0) + a[1] * (f / F0) ** 2, lambda a: a[2], "R_DC + a f + b f^2, tan(d)"),
 }
 X0 = {1: [1.0], 2: [1.0, 1.0], 3: [1.0, 1.0, 0.01]}
 
+    # "Steinmetz power law":        (2, lambda f, a: R_DC + a[0] * (f / F0) ** a[1],       lambda a: 0.0, "R_DC + A f^p"),   # not in use
 # ============================================================== output + log
 RUN_DIR = os.path.join(OUTPUT_DIR, datetime.now().strftime("run_%Y-%m-%d_%H-%M-%S"))
 os.makedirs(RUN_DIR, exist_ok=True)
@@ -209,14 +209,14 @@ for z0 in Z0_SCAN:
         print(f"    {name:32s} {MODELS[name][0]:2d} {rr['rms']:6.3f}   {par}")
 
 z_mid = Z0_SCAN[len(Z0_SCAN) // 2]
-ps = [results[(z, "Steinmetz power law")]["x"][1] for z in Z0_SCAN]
-pe = results[(z_mid, "Steinmetz power law")]["e"][1]
-print(f"\nSteinmetz exponent p = {np.mean(ps):.2f} ± {pe:.2f} (fit) ± {(max(ps)-min(ps))/2:.2f} (Z0 range)")
-hb = results[(z_mid, "Hysteresis + eddy")]
-Rh, Re = hb["x"][0], hb["x"][1]
-print(f"Hysteresis + eddy at Z0 = {z_mid:.0f}: at 100 kHz, hysteresis {Rh:.2f} ohm vs eddy/proximity {Re:.2f} ohm per inductor")
-print("Note: the f^2 term cannot distinguish core eddy currents from the winding proximity")
-print("effect; the data identify the frequency scaling, not a unique physical mechanism.")
+# ps = [results[(z, "Steinmetz power law")]["x"][1] for z in Z0_SCAN]
+# pe = results[(z_mid, "Steinmetz power law")]["e"][1]
+# print(f"\nSteinmetz exponent p = {np.mean(ps):.2f} ± {pe:.2f} (fit) ± {(max(ps)-min(ps))/2:.2f} (Z0 range)") # not in use
+# hb = results[(z_mid, "Hysteresis + eddy")]
+# Rh, Re = hb["x"][0], hb["x"][1]
+# print(f"Hysteresis + eddy at Z0 = {z_mid:.0f}: at 100 kHz, hysteresis {Rh:.2f} ohm vs eddy/proximity {Re:.2f} ohm per inductor")
+# print("Note: the f^2 term cannot distinguish core eddy currents from the winding proximity")
+# print("effect; the data identify the frequency scaling, not a unique physical mechanism.")
 
 # ============================================================== 2b. "measured" R(f)
 # At each frequency and termination, find the single loss resistance R for which the
@@ -281,30 +281,30 @@ palette = plt.cm.tab10(np.linspace(0, 1, 10))
 mcol = {m: palette[i] for i, m in enumerate(MODELS)}
 mls = {m: ("-" if i < 5 else "--") for i, m in enumerate(MODELS)}
 
-fig, axes = plt.subplots(1, 3, figsize=(17, 5.6), sharey=True)
-for ax, (lab, g), mk in zip(axes, d.groupby("set"), ("o", "s", "^")):
-    for name in order:
-        rr = results[(z_mid, name)]
-        k, Rfun, tdfun, desc = MODELS[name]
-        with np.errstate(all="ignore"):
-            y = eta_model(ff, z_mid, lambda q: Rfun(q, rr["x"]), g.RT.iloc[0], tdfun(rr["x"]))
-        ax.plot(ff / 1e3, y, mls[name], color=mcol[name], lw=1.3,
-                label=f"{name} (k={k}): rms {rr['rms']:.2f}")
-    ax.plot(g.f / 1e3, g.eta, mk, color="k", ms=6, zorder=5, label="Measured")
-    ax.set_yscale("log")
-    ax.set_ylim(1e-3, 1.3)
-    ax.set_xlabel("Frequency (kHz)")
-    ax.set_title(f"Termination {lab} (R_T = {g.RT.iloc[0]:.1f} Ω)")
-    ax.grid(alpha=0.3, which="both")
-axes[0].set_ylabel(r"Efficiency $\eta = P_\mathrm{out}/P_\mathrm{in}$")
-h, l = axes[0].get_legend_handles_labels()
-fig.legend(h, l, loc="lower center", ncol=3, fontsize=8.5, frameon=False,
-           title=f"Loss models (all fitted to all {npts} points; Z0 = {z_mid:.0f} Ω).  "
-                 "rms = rms of ln(η_meas/η_model), e.g. 0.22 = typically 22 % off;  k = number of fitted parameters")
-fig.suptitle("How well does each loss mechanism describe the measured power transfer?", fontsize=13)
-fig.tight_layout(rect=(0, 0.2, 1, 0.96))
-fig.savefig(out("ext2_loss_models.png"), dpi=150)
-plt.close(fig)
+# fig, axes = plt.subplots(1, 3, figsize=(17, 5.6), sharey=True)
+# for ax, (lab, g), mk in zip(axes, d.groupby("set"), ("o", "s", "^")):
+#     for name in order:
+#         rr = results[(z_mid, name)]
+#         k, Rfun, tdfun, desc = MODELS[name]
+#         with np.errstate(all="ignore"):
+#             y = eta_model(ff, z_mid, lambda q: Rfun(q, rr["x"]), g.RT.iloc[0], tdfun(rr["x"]))
+#         ax.plot(ff / 1e3, y, mls[name], color=mcol[name], lw=1.3,
+#                 label=f"{name} (k={k}): rms {rr['rms']:.2f}")
+#     ax.plot(g.f / 1e3, g.eta, mk, color="k", ms=6, zorder=5, label="Measured")
+#     ax.set_yscale("log")
+#     ax.set_ylim(1e-3, 1.3)
+#     ax.set_xlabel("Frequency (kHz)", fontsize=13)
+#     ax.set_title(f"Termination {lab} (R_T = {g.RT.iloc[0]:.1f} Ω)")
+#     ax.grid(alpha=0.3, which="both")
+# axes[0].set_ylabel(r"Efficiency $\eta = P_\mathrm{out}/P_\mathrm{in}$", fontsize=13)
+# h, l = axes[0].get_legend_handles_labels()
+# fig.legend(h, l, loc="lower center", ncol=3, fontsize=8.5, frameon=False,
+#            title=f"Loss models (all fitted to all {npts} points; Z0 = {z_mid:.0f} Ω).  "
+#                  "rms = rms of ln(η_meas/η_model), e.g. 0.22 = typically 22 % off;  k = number of fitted parameters")
+# fig.suptitle("How well does each loss mechanism describe the measured power transfer?", fontsize=13)
+# fig.tight_layout(rect=(0, 0.2, 1, 0.96))
+# fig.savefig(out("ext2_loss_models.png"), dpi=150)
+# plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(8.5, 5.5))
 ff0 = np.linspace(0, 145e3, 300)
@@ -313,17 +313,17 @@ for name in sorted(MODELS, key=lambda m: Rfit[m]["rms"]):
             label=f"{name} (k={MODELS[name][0]}): rms {Rfit[name]['rms']:.2f} Ω")
 ax.axhline(R_DC, color="0.6", lw=0.8)
 mk = {"matched": "o", "~75 ohm": "^", "~300 ohm": "s"}
-for lab, g in meas_R.groupby("set"):
-    ax.plot(g.f / 1e3, g.R, mk[lab], color="0.45", ms=4, alpha=0.6, label=f"Measured, {lab} termination")
+# for lab, g in meas_R.groupby("set"):
+#     ax.plot(g.f / 1e3, g.R, mk[lab], color="0.45", ms=4, alpha=0.6, label=f"Measured, {lab} termination")
 ax.errorbar(meas_Rm.f / 1e3, meas_Rm.R, yerr=meas_Rm.dR, fmt="D", color="k", ms=5, capsize=3,
             label="Measured, mean of the 3 terminations ± s.e.", zorder=6)
 ax.errorbar([0], [R_DC], yerr=[R_DC_ERR], fmt="*", color="k", ms=13, capsize=3,
             label="Measured DC (multimeter)", zorder=6)
-ax.set_xlabel("Frequency (kHz)")
-ax.set_ylabel(r"Effective loss resistance per section ($\Omega$)")
-ax.set_title("Measured loss resistance and fitted mechanisms\n(dielectric loss shown as its equivalent series resistance)")
+ax.set_xlabel("Frequency (kHz)", fontsize=12)
+ax.set_ylabel(r"Effective loss resistance per section ($\Omega$)", fontsize=12)
+ax.set_title("Measured loss resistance and fitted mechanisms", fontsize=15)
 ax.grid(alpha=0.3)
-ax.legend(fontsize=7, loc="upper left")
+ax.legend(fontsize=11, loc="upper left")
 fig.tight_layout()
 fig.savefig(out("ext2_loss_resistance.png"), dpi=160)
 plt.close(fig)

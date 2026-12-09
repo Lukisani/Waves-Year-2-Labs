@@ -1,0 +1,4 @@
+Extension: block-by-block map of the transmission line - 2026-12-08 15:07:40
+Data folder:   c:\Users\lukis\Documents\GitHub\Waves-Year-2-Labs\Part 3 - Extension\sections_data
+Output folder: c:\Users\lukis\Documents\GitHub\Waves-Year-2-Labs\Part 3 - Extension\ext_output\run_2026-12-08_15-07-40
+
